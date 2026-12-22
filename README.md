@@ -22,19 +22,7 @@ AppTune/
 │   ├── exp_s4_crash_consistency.py     # dm-flakey explicit write-error recovery & WAL checks
 │   ├── exp_s4_sensitivity_sla.py       # Distance threshold tau, budget B, and live LLM SLA enforcement
 │   └── exp_attribution_m5.py           # Kernel mount verification & optimizer/intent attribution matrix
-├── scripts/                    # Paper figure generation (PDF outputs under outputs/figures/)
-│   ├── generate_all_figures.py
-│   ├── plot_motivation.py
-│   ├── plot_workload_shift.py
-│   ├── plot_cross_fs.py
-│   ├── plot_intent_ablation.py
-│   └── plot_sensitivity_fscrash.py
-├── results/                    # Measured experimental JSON summaries & benchmark baseline outputs
-│   ├── exp_s1_workload_shift.json
-│   ├── exp_s2_cross_fs.json
-│   ├── exp_s3_llm_72.json
-│   ├── exp_s4_sens_crash.json
-│   ├── exp_attribution_m5.json
+├── results/                    # Frozen intentbench baseline summary output
 │   └── rule_summary.json
 ├── intentbench/                # Frozen 72-case Intent Contract Benchmark harness (zero third-party deps)
 ├── data/                       # Benchmark cases, hashed inputs, and SHA-256 manifest
@@ -50,29 +38,15 @@ AppTune/
 
 ## Quick Start
 
-### 1. Environment & Unit Tests
+### Environment & Unit Tests
 
-`intentbench` uses only the Python standard library (`Python >= 3.9`). `apptune` search/surrogate modules and plotting scripts use `numpy`, `scipy`, and `matplotlib`:
+`intentbench` uses only the Python standard library (`Python >= 3.9`). `apptune` search/surrogate modules and experiment scripts use `numpy` and `scipy`:
 
 ```bash
 git clone https://github.com/Paper-Open/AppTune.git
 cd AppTune
 python3 -m pip install -r requirements.txt
 python3 -m unittest discover -s tests -v
-```
-
-### 2. Regenerate Paper Figures
-
-All figure scripts read verified experimental summaries and write PDFs to `outputs/figures/`:
-
-```bash
-python3 scripts/generate_all_figures.py
-```
-
-Or specify a custom output directory:
-
-```bash
-python3 scripts/plot_cross_fs.py --out-dir outputs/figures
 ```
 
 ## Core AppTune Architecture
@@ -85,17 +59,16 @@ python3 scripts/plot_cross_fs.py --out-dir outputs/figures
 - **Intent-Scoped History Store & Tuners (`apptune/search.py`)**: `HistoryStore` partitions prior populations by `(intent, family)` and gates cross-task warm starting using cosine similarity over normalized workload/storage feature vectors `phi` with rejection threshold `tau` (`distance_threshold=0.2` by default). `HybridSurrogateTuner` combines Trust-Region Gaussian Process surrogate search (RBF kernel + Expected Improvement) with rule-repaired candidates, LLM priors, and historical elites; `DifferentialEvolutionTuner` provides population-based search over mixed discrete/continuous knobs.
 - **Kernel Knob Driver (`apptune/knob_driver.py`)**: Applies and reads tunable file-system, virtual-memory, and block-layer knobs (`EXT4_KNOB_SPECS`, `XFS_KNOB_SPECS`, `F2FS_KNOB_SPECS`) via `sysfs`, `mount -o remount`, `sysctl`, and full `umount`/`mount` verification.
 
-## Measured Linux Evaluation Summary (`results/`)
+## Reproducible Linux Evaluation Scripts (`experiments/`)
 
-All Linux kernel experiments under `experiments/` support environment parameterization via `APPTUNE_WORK_DIR`, `APPTUNE_HDD_DIR`, `APPTUNE_RESULTS_DIR`, and `APPTUNE_BLOCK_DEV` (requiring root privileges, `fio`, `db_bench`, loop devices / `dmsetup`, and cgroups v2 on Linux).
+All Linux kernel evaluation scripts under `experiments/` support environment parameterization via `APPTUNE_WORK_DIR`, `APPTUNE_HDD_DIR`, `APPTUNE_RESULTS_DIR`, and `APPTUNE_BLOCK_DEV` (requiring root privileges, `fio`, `db_bench`, loop devices / `dmsetup`, and cgroups v2 on Linux). Outputs are written as JSON files to `APPTUNE_RESULTS_DIR` (`results/` by default):
 
-Key verified results stored under `results/`:
-
-- **Sequentially Shifting Workloads (`exp_s1_workload_shift.json`)**: Under unified `ops:max`, AppTune achieves `+36.10%` (`P1: SeqScan-4K`), `+9.96%` (`P2: Leaf32K-32W`, correctly rejecting misaligned sequential history with similarity `0.785`), `+46.13%` (`P3: SeqScan-8K`, matching stored sequential history), and `+6.93%` (`P4: Leaf32K-24W`, matching stored random-leaf history), whereas naive `Intent-Warm` drops to `-1.95%` on `P2` and `-2.88%` on `P4` due to negative transfer.
-- **Cross-Filesystem & Device Generality (`exp_s2_cross_fs.json`)**: Evaluated across 9 `(backend, filesystem, workload)` pairs (`NVMe ext4`, `NVMe XFS`, `NVMe F2FS`, `HDD ext4`; sequential scans, 32-worker random B-tree leaf lookups, RocksDB `readseq`, P99 tail latency), reaching `99.90%` P99 reduction on `HDD_ext4` and `97.68%` P99 reduction on `NVMe_f2fs` (`s90 = 1.0–7.67` steps).
-- **72-Case Intent-Resolution Stress Suite (`exp_s3_llm_72.json`)**: Across 6 strata (`S1`–`S6`, 12 cases each), `AppTune-7B` achieves `95.8%` exact contract accuracy (`95.0%` target binding, `100.0%` abstention accuracy, `100.0%` constraint exactness), outperforming `Rule` (`61.1%`), `LLM-AppOnly` (`56.9%`), and `LLM-NoFSKnow` (`65.3%`).
-- **Crash Consistency, Sensitivity & Live LLM Constraints (`exp_s4_sens_crash.json`)**: Across 20 `dm-flakey` explicit write-error crash trials, `Default` and `AppTune` pass `20/20` mount replay, WAL integrity, checkpoint integrity, and acknowledged-write checks (`Unsafe-FS`: `0/20` checkpoint integrity; `Async-Control`: `0/20` acknowledged writes preserved). On live LLM SLA enforcement, `AppTune` satisfies all evaluated constraints (`2253/2253` validator checks) and halts tuning immediately on ambiguous abstain prompts.
-- **Kernel Remount & Attribution Verification (`exp_attribution_m5.json`)**: Confirms Linux `ext4` rejects online `-o remount,data=writeback` (`rc=32`) while cold `umount` + `mount` succeeds (`rc=0`), and isolates optimizer vs. warm-start vs. intent-resolution contributions across `Cold-DE`, `Cold-BO`, `Cold-TRGP`, `Warm-DE`, `Warm-TRGP`, `AppTune-ManualZ`, and `AppTune-7B-E2E`.
+- `experiments/exp_s1_workload_shift.py`: Sequentially shifting workloads (`SeqScan-4K -> Leaf32K-32W -> SeqScan-8K -> Leaf32K-24W`) evaluating history reuse and negative-transfer rejection.
+- `experiments/exp_s2_cross_fs.py`: Cross-filesystem and device evaluation across NVMe (`ext4`, `XFS`, `F2FS`) and HDD (`ext4`).
+- `experiments/exp_s3_llm_ablation.py`: 72-case, 6-stratum intent-resolution stress ablation (`Rule`, `LLM-AppOnly`, `LLM-NoFSKnow`, `AppTune-7B`).
+- `experiments/exp_s4_crash_consistency.py`: `dm-flakey` explicit write-error injection and WAL/checkpoint recovery verification.
+- `experiments/exp_s4_sensitivity_sla.py`: Threshold `tau` sensitivity, evaluation budget `B` sweep, and live 7B LLM constraint/abstention enforcement.
+- `experiments/exp_attribution_m5.py`: Linux `ext4` remount vs. cold-remount kernel verification and optimizer/warm-start/LLM attribution matrix.
 
 ## Frozen Intent Contract Benchmark (`intentbench`)
 

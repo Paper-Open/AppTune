@@ -1,0 +1,986 @@
+{
+  "NVMe_ext4": {
+    "SeqScan_4K": {
+      "default": {
+        "bw_mbs": 2801.7946831385293,
+        "p99_us": 22.399999999999995
+      },
+      "prior_cfg": {
+        "commit": 5,
+        "atime_mode": "noatime",
+        "dirty_background_ratio": 10,
+        "dirty_ratio": 20,
+        "dirty_expire_centisecs": 3000,
+        "dirty_writeback_centisecs": 500,
+        "read_ahead_kb": 1024,
+        "scheduler": "none",
+        "nr_requests": 256,
+        "rq_affinity": 2
+      },
+      "prior_ms": 13284.4,
+      "Rule-based": {
+        "mean": 31.43072777188982,
+        "std": 0.40119459018890724,
+        "cfg": {
+          "commit": 5,
+          "atime_mode": "noatime",
+          "dirty_background_ratio": 5,
+          "dirty_ratio": 15,
+          "dirty_expire_centisecs": 3000,
+          "dirty_writeback_centisecs": 500,
+          "read_ahead_kb": 512,
+          "scheduler": "mq-deadline",
+          "nr_requests": 256,
+          "rq_affinity": 2
+        }
+      },
+      "BO-App": {
+        "mean": 32.54775481946215,
+        "std": 0.6820637706543933,
+        "vals": [
+          33.47241981356336,
+          31.847593671127086,
+          32.32325097369599
+        ],
+        "step_mean": 9.333333333333334,
+        "step90_mean": 5.666666666666667
+      },
+      "AppTune": {
+        "mean": 35.2933274473421,
+        "std": 0.11442073776047529,
+        "vals": [
+          35.4458996750608,
+          35.170356814194314,
+          35.2637258527712
+        ],
+        "step_mean": 10.666666666666666,
+        "step90_mean": 1.0,
+        "best_cfgs": [
+          {
+            "commit": 4,
+            "atime_mode": "noatime",
+            "dirty_background_ratio": 8,
+            "dirty_ratio": 17,
+            "dirty_expire_centisecs": 2855,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 1024,
+            "scheduler": "mq-deadline",
+            "nr_requests": 253,
+            "rq_affinity": 2
+          },
+          {
+            "commit": 4,
+            "atime_mode": "relatime",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 1024,
+            "scheduler": "mq-deadline",
+            "nr_requests": 221,
+            "rq_affinity": 0
+          },
+          {
+            "commit": 5,
+            "atime_mode": "noatime",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 17,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 377,
+            "read_ahead_kb": 1024,
+            "scheduler": "mq-deadline",
+            "nr_requests": 256,
+            "rq_affinity": 1
+          }
+        ],
+        "tuned_metrics": [
+          {
+            "bw_mbs": 3794.916015625,
+            "p99_us": 1.1280000000000001
+          },
+          {
+            "bw_mbs": 3787.195870399475,
+            "p99_us": 1.112
+          },
+          {
+            "bw_mbs": 3789.81187915802,
+            "p99_us": 1.112
+          }
+        ]
+      }
+    },
+    "Leaf32K_32W": {
+      "default": {
+        "ops_s": 45549.487166666666,
+        "p95_ms": 1.6110499999999999
+      },
+      "prior_cfg": {
+        "commit": 5,
+        "atime_mode": "noatime",
+        "dirty_background_ratio": 10,
+        "dirty_ratio": 20,
+        "dirty_expire_centisecs": 3000,
+        "dirty_writeback_centisecs": 500,
+        "read_ahead_kb": 16,
+        "scheduler": "none",
+        "nr_requests": 64,
+        "rq_affinity": 2
+      },
+      "prior_ms": 12673.5,
+      "Rule-based": {
+        "mean": -32.80962376587021,
+        "std": 0.09205881244807446,
+        "cfg": {
+          "commit": 5,
+          "atime_mode": "noatime",
+          "dirty_background_ratio": 5,
+          "dirty_ratio": 15,
+          "dirty_expire_centisecs": 3000,
+          "dirty_writeback_centisecs": 500,
+          "read_ahead_kb": 512,
+          "scheduler": "none",          "nr_requests": 256,
+          "rq_affinity": 2
+        }
+      },
+      "BO-App": {
+        "mean": 5.804056454744651,
+        "std": 0.4085873199593486,
+        "vals": [
+          6.321386172357313,
+          5.322472620740049,
+          5.768310571136592
+        ],
+        "step_mean": 8.333333333333334,
+        "step90_mean": 8.0
+      },
+      "AppTune": {
+        "mean": 6.389781783236541,
+        "std": 0.08480975727090269,
+        "vals": [
+          6.269878347660729,
+          6.447200322119972,
+          6.45226667992892
+        ],
+        "step_mean": 4.666666666666667,
+        "step90_mean": 1.0,
+        "best_cfgs": [
+          {
+            "commit": 5,
+            "atime_mode": "noatime",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 16,
+            "scheduler": "mq-deadline",
+            "nr_requests": 64,
+            "rq_affinity": 2
+          },
+          {
+            "commit": 5,
+            "atime_mode": "noatime",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 16,
+            "scheduler": "none",
+            "nr_requests": 64,
+            "rq_affinity": 2
+          },
+          {
+            "commit": 5,
+            "atime_mode": "noatime",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 374,
+            "read_ahead_kb": 16,
+            "scheduler": "none",
+            "nr_requests": 64,
+            "rq_affinity": 2
+          }
+        ],
+        "tuned_metrics": [
+          {
+            "ops_s": 48405.384600000005,
+            "p95_ms": 1.341815
+          },
+          {
+            "ops_s": 48486.15385,
+            "p95_ms": 1.338335
+          },
+          {
+            "ops_s": 48488.46155,
+            "p95_ms": 1.344255
+          }
+        ]
+      }
+    }
+  },
+  "NVMe_xfs": {
+    "SeqScan_4K": {
+      "default": {
+        "bw_mbs": 2801.890540122986,
+        "p99_us": 21.973333333333333
+      },
+      "prior_cfg": {
+        "atime_mode": "noatime",
+        "allocsize": "64k",
+        "dirty_background_ratio": 10,
+        "dirty_ratio": 20,
+        "dirty_expire_centisecs": 3000,
+        "dirty_writeback_centisecs": 500,
+        "read_ahead_kb": 1024,
+        "scheduler": "none",
+        "nr_requests": 256,
+        "rq_affinity": 2
+      },
+      "prior_ms": 13426.7,
+      "Rule-based": {
+        "mean": 30.094720435792855,
+        "std": 0.3674176794221496,
+        "cfg": {
+          "atime_mode": "noatime",
+          "allocsize": "64k",
+          "dirty_background_ratio": 5,
+          "dirty_ratio": 15,
+          "dirty_expire_centisecs": 3000,
+          "dirty_writeback_centisecs": 500,
+          "read_ahead_kb": 512,
+          "scheduler": "mq-deadline",
+          "nr_requests": 256,
+          "rq_affinity": 2
+        }
+      },
+      "BO-App": {
+        "mean": 30.96722563541991,
+        "std": 0.8038736164391939,
+        "vals": [
+          30.0628632414279,
+          32.015993525244646,
+          30.822820139587193
+        ],
+        "step_mean": 9.666666666666666,
+        "step90_mean": 7.666666666666667
+      },
+      "AppTune": {
+        "mean": 33.41019456121696,
+        "std": 0.16435456961393105,
+        "vals": [
+          33.63286297772766,
+          33.2411306461727,
+          33.35659005975052
+        ],
+        "step_mean": 8.333333333333334,
+        "step90_mean": 1.0,
+        "best_cfgs": [
+          {
+            "atime_mode": "noatime",
+            "allocsize": "64k",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 500,            "read_ahead_kb": 1024,
+            "scheduler": "none",
+            "nr_requests": 256,
+            "rq_affinity": 1
+          },
+          {
+            "atime_mode": "noatime",
+            "allocsize": "16m",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 2596,
+            "dirty_writeback_centisecs": 394,
+            "read_ahead_kb": 1024,
+            "scheduler": "mq-deadline",
+            "nr_requests": 232,
+            "rq_affinity": 2
+          },
+          {
+            "atime_mode": "noatime",
+            "allocsize": "64k",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 1024,
+            "scheduler": "none",
+            "nr_requests": 256,
+            "rq_affinity": 2
+          }
+        ],
+        "tuned_metrics": [
+          {
+            "bw_mbs": 3744.246546268463,
+            "p99_us": 1.112
+          },
+          {
+            "bw_mbs": 3733.2706351280212,
+            "p99_us": 1.168
+          },
+          {
+            "bw_mbs": 3736.50568151474,
+            "p99_us": 1.176
+          }
+        ]
+      }
+    },
+    "Leaf32K_32W": {
+      "default": {
+        "ops_s": 44844.8718,
+        "p95_ms": 1.6407366666666665
+      },
+      "prior_cfg": {
+        "atime_mode": "noatime",
+        "allocsize": "64k",
+        "dirty_background_ratio": 10,
+        "dirty_ratio": 20,
+        "dirty_expire_centisecs": 3000,
+        "dirty_writeback_centisecs": 500,
+        "read_ahead_kb": 16,
+        "scheduler": "none",
+        "nr_requests": 64,
+        "rq_affinity": 2
+      },
+      "prior_ms": 12760.9,
+      "Rule-based": {
+        "mean": -32.861431140643084,
+        "std": 0.20736797238785235,
+        "cfg": {
+          "atime_mode": "noatime",
+          "allocsize": "64k",
+          "dirty_background_ratio": 5,
+          "dirty_ratio": 15,
+          "dirty_expire_centisecs": 3000,
+          "dirty_writeback_centisecs": 500,
+          "read_ahead_kb": 512,
+          "scheduler": "none",
+          "nr_requests": 256,
+          "rq_affinity": 2
+        }
+      },
+      "BO-App": {
+        "mean": 6.390691588508453,
+        "std": 0.2123852587013306,
+        "vals": [
+          6.092226803957546,
+          6.569084338423725,
+          6.510763623144089
+        ],
+        "step_mean": 9.666666666666666,
+        "step90_mean": 6.333333333333333
+      },
+      "AppTune": {
+        "mean": 6.369821903842902,
+        "std": 0.032215164368782155,
+        "vals": [
+          6.324651930435454,
+          6.397552796661133,
+          6.387260984432119
+        ],
+        "step_mean": 11.666666666666666,
+        "step90_mean": 3.6666666666666665,
+        "best_cfgs": [
+          {
+            "atime_mode": "noatime",
+            "allocsize": "1m",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 2215,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 12,
+            "scheduler": "mq-deadline",
+            "nr_requests": 64,
+            "rq_affinity": 2
+          },
+          {
+            "atime_mode": "noatime",
+            "allocsize": "64k",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 333,
+            "read_ahead_kb": 12,
+            "scheduler": "none",
+            "nr_requests": 64,
+            "rq_affinity": 2
+          },
+          {
+            "atime_mode": "noatime",
+            "allocsize": "64k",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 2338,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 14,
+            "scheduler": "none",
+            "nr_requests": 64,
+            "rq_affinity": 2
+          }
+        ],
+        "tuned_metrics": [
+          {
+            "ops_s": 47681.15385,
+            "p95_ms": 1.377055
+          },
+          {
+            "ops_s": 47713.84615,
+            "p95_ms": 1.3907850000000002
+          },
+          {
+            "ops_s": 47709.230800000005,
+            "p95_ms": 1.382215
+          }
+        ]
+      }
+    }
+  },
+  "HDD_ext4": {
+    "SeqScan_4K": {
+      "default": {
+        "bw_mbs": 144.25996843973795,
+        "p99_us": 1165.9946666666665
+      },
+      "prior_cfg": {
+        "commit": 5,
+        "atime_mode": "noatime",
+        "dirty_background_ratio": 10,
+        "dirty_ratio": 20,
+        "dirty_expire_centisecs": 3000,
+        "dirty_writeback_centisecs": 500,
+        "read_ahead_kb": 1024,
+        "scheduler": "none",
+        "nr_requests": 256,
+        "rq_affinity": 2
+      },
+      "prior_ms": 13396.9,
+      "Rule-based": {
+        "mean": 99.73058767564403,
+        "std": 0.009056183160690389,        "cfg": {
+          "commit": 5,
+          "atime_mode": "noatime",
+          "dirty_background_ratio": 5,
+          "dirty_ratio": 15,
+          "dirty_expire_centisecs": 3000,
+          "dirty_writeback_centisecs": 500,
+          "read_ahead_kb": 512,
+          "scheduler": "mq-deadline",
+          "nr_requests": 256,
+          "rq_affinity": 2
+        }
+      },
+      "BO-App": {
+        "mean": 99.84676888173301,
+        "std": 0.005021063195275383,
+        "vals": [
+          99.84356703747073,
+          99.85385867974239,
+          99.84288092798596
+        ],
+        "step_mean": 8.333333333333334,
+        "step90_mean": 1.0
+      },
+      "AppTune": {
+        "mean": 99.8959400614754,
+        "std": 0.0064929145778068395,
+        "vals": [
+          99.8867919350117,
+          99.90120023419203,
+          99.89982801522248
+        ],
+        "step_mean": 11.666666666666666,
+        "step90_mean": 1.0,
+        "best_cfgs": [
+          {
+            "commit": 5,
+            "atime_mode": "noatime",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 2426,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 1024,
+            "scheduler": "none",
+            "nr_requests": 256,
+            "rq_affinity": 2
+          },
+          {
+            "commit": 4,
+            "atime_mode": "relatime",
+            "dirty_background_ratio": 8,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 2353,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 1024,
+            "scheduler": "mq-deadline",
+            "nr_requests": 256,
+            "rq_affinity": 2
+          },
+          {
+            "commit": 5,
+            "atime_mode": "relatime",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 18,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 1024,
+            "scheduler": "none",
+            "nr_requests": 244,
+            "rq_affinity": 2
+          }
+        ],
+        "tuned_metrics": [
+          {
+            "bw_mbs": 149.25967168807983,
+            "p99_us": 1.3199999999999998
+          },
+          {
+            "bw_mbs": 162.56707763671875,
+            "p99_us": 1.152
+          },
+          {
+            "bw_mbs": 160.7692198753357,
+            "p99_us": 1.1680000000000001
+          }
+        ]
+      }
+    }
+  },
+  "NVMe_f2fs": {
+    "SeqScan_4K": {
+      "default": {
+        "bw_mbs": 2662.409204800924,
+        "p99_us": 45.31199999999999
+      },
+      "prior_cfg": {
+        "atime_mode": "noatime",
+        "background_gc": "off",
+        "dirty_background_ratio": 10,
+        "dirty_ratio": 20,
+        "dirty_expire_centisecs": 3000,
+        "dirty_writeback_centisecs": 500,
+        "read_ahead_kb": 384,
+        "scheduler": "none",
+        "nr_requests": 256,
+        "rq_affinity": 2
+      },      "prior_ms": 13534.4,
+      "Rule-based": {
+        "mean": 0.30750814680291133,
+        "std": 0.45909299996449754,
+        "cfg": {
+          "atime_mode": "noatime",
+          "background_gc": "on",
+          "dirty_background_ratio": 5,
+          "dirty_ratio": 15,
+          "dirty_expire_centisecs": 3000,
+          "dirty_writeback_centisecs": 500,
+          "read_ahead_kb": 512,
+          "scheduler": "mq-deadline",
+          "nr_requests": 256,
+          "rq_affinity": 2
+        }
+      },
+      "BO-App": {
+        "mean": 1.235141023122292,
+        "std": 0.11270554162316718,
+        "vals": [
+          1.3550097223812396,
+          1.2661870552920451,
+          1.0842262916935907
+        ],
+        "step_mean": 6.0,
+        "step90_mean": 6.0
+      },
+      "AppTune": {
+        "mean": 1.311574139885589,
+        "std": 0.14991735488093932,
+        "vals": [
+          1.382198820813263,
+          1.4493858467827248,
+          1.1031377520607788
+        ],
+        "step_mean": 9.666666666666666,
+        "step90_mean": 7.0,
+        "best_cfgs": [
+          {
+            "atime_mode": "noatime",
+            "background_gc": "off",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 419,
+            "read_ahead_kb": 384,
+            "scheduler": "none",
+            "nr_requests": 256,
+            "rq_affinity": 2
+          },
+          {
+            "atime_mode": "noatime",
+            "background_gc": "off",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 2909,
+            "dirty_writeback_centisecs": 455,
+            "read_ahead_kb": 287,
+            "scheduler": "none",
+            "nr_requests": 256,
+            "rq_affinity": 1
+          },
+          {
+            "atime_mode": "noatime",
+            "background_gc": "off",
+            "dirty_background_ratio": 9,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 287,
+            "scheduler": "none",
+            "nr_requests": 256,
+            "rq_affinity": 0
+          }
+        ],
+        "tuned_metrics": [
+          {
+            "bw_mbs": 2699.208993434906,
+            "p99_us": 1.256
+          },
+          {
+            "bw_mbs": 2700.997786998749,
+            "p99_us": 1.888
+          },
+          {
+            "bw_mbs": 2691.779245853424,
+            "p99_us": 2.032
+          }
+        ]
+      }
+    },
+    "Leaf32K_32W": {
+      "default": {
+        "ops_s": 45854.10256666667,
+        "p95_ms": 1.3575133333333333
+      },
+      "prior_cfg": {
+        "atime_mode": "noatime",
+        "background_gc": "off",
+        "dirty_background_ratio": 10,
+        "dirty_ratio": 20,
+        "dirty_expire_centisecs": 3000,
+        "dirty_writeback_centisecs": 500,
+        "read_ahead_kb": 16,        "scheduler": "none",
+        "nr_requests": 64,
+        "rq_affinity": 2
+      },
+      "prior_ms": 13443.5,
+      "Rule-based": {
+        "mean": -34.981630727615375,
+        "std": 0.09535407999192526,
+        "cfg": {
+          "atime_mode": "noatime",
+          "background_gc": "on",
+          "dirty_background_ratio": 5,
+          "dirty_ratio": 15,
+          "dirty_expire_centisecs": 3000,
+          "dirty_writeback_centisecs": 500,
+          "read_ahead_kb": 512,
+          "scheduler": "none",
+          "nr_requests": 256,
+          "rq_affinity": 2
+        }
+      },
+      "BO-App": {
+        "mean": 7.262443300811242,
+        "std": 0.3549189719112655,
+        "vals": [
+          6.835503821662037,
+          7.704480811061587,
+          7.247345269710104
+        ],
+        "step_mean": 9.0,
+        "step90_mean": 7.666666666666667
+      },
+      "AppTune": {
+        "mean": 6.98257012447604,
+        "std": 0.38136175630980496,
+        "vals": [
+          6.775111624563124,
+          7.51743266226117,
+          6.655166086603826
+        ],
+        "step_mean": 10.0,
+        "step90_mean": 7.666666666666667,
+        "best_cfgs": [
+          {
+            "atime_mode": "noatime",
+            "background_gc": "off",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 12,
+            "scheduler": "mq-deadline",
+            "nr_requests": 64,
+            "rq_affinity": 2
+          },
+          {
+            "atime_mode": "noatime",
+            "background_gc": "off",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 12,
+            "scheduler": "mq-deadline",
+            "nr_requests": 86,
+            "rq_affinity": 2
+          },
+          {
+            "atime_mode": "relatime",
+            "background_gc": "sync",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 15,
+            "scheduler": "none",
+            "nr_requests": 64,
+            "rq_affinity": 1
+          }
+        ],
+        "tuned_metrics": [
+          {
+            "ops_s": 48960.769199999995,
+            "p95_ms": 1.2012049999999999
+          },
+          {
+            "ops_s": 49301.15385,
+            "p95_ms": 1.20425
+          },
+          {
+            "ops_s": 48905.76925,
+            "p95_ms": 1.2077499999999999
+          }
+        ]
+      }
+    },
+    "SeqScan_4K_P99": {
+      "default": {
+        "bw_mbs": 2639.8536354700723,
+        "p99_us": 45.82399999999999
+      },
+      "prior_cfg": {
+        "atime_mode": "noatime",
+        "background_gc": "off",
+        "dirty_background_ratio": 10,
+        "dirty_ratio": 20,
+        "dirty_expire_centisecs": 3000,
+        "dirty_writeback_centisecs": 500,
+        "read_ahead_kb": 384,
+        "scheduler": "none",
+        "nr_requests": 256,
+        "rq_affinity": 2
+      },
+      "prior_ms": 13605.1,
+      "Rule-based": {
+        "mean": 97.58496275605212,
+        "std": 0.03291931011110628,
+        "cfg": {
+          "atime_mode": "noatime",
+          "background_gc": "on",
+          "dirty_background_ratio": 5,
+          "dirty_ratio": 15,
+          "dirty_expire_centisecs": 3000,
+          "dirty_writeback_centisecs": 500,
+          "read_ahead_kb": 512,
+          "scheduler": "mq-deadline",
+          "nr_requests": 256,
+          "rq_affinity": 2
+        }
+      },
+      "BO-App": {
+        "mean": 97.66061452513968,
+        "std": 1.4210854715202004e-14,
+        "vals": [
+          97.66061452513966,
+          97.66061452513966,
+          97.66061452513966
+        ],
+        "step_mean": 11.0,
+        "step90_mean": 3.0
+      },
+      "AppTune": {
+        "mean": 97.67807262569833,
+        "std": 0.014254479415635082,
+        "vals": [
+          97.67807262569832,
+          97.66061452513966,
+          97.69553072625698
+        ],
+        "step_mean": 8.666666666666666,
+        "step90_mean": 1.0,
+        "best_cfgs": [
+          {
+            "atime_mode": "noatime",
+            "background_gc": "off",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 384,
+            "scheduler": "none",
+            "nr_requests": 256,
+            "rq_affinity": 2
+          },
+          {
+            "atime_mode": "noatime",
+            "background_gc": "sync",
+            "dirty_background_ratio": 8,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 419,
+            "scheduler": "mq-deadline",
+            "nr_requests": 256,
+            "rq_affinity": 2
+          },
+          {
+            "atime_mode": "noatime",
+            "background_gc": "off",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 459,
+            "read_ahead_kb": 661,
+            "scheduler": "none",
+            "nr_requests": 256,
+            "rq_affinity": 1
+          }
+        ],
+        "tuned_metrics": [
+          {
+            "bw_mbs": 2710.1882486343384,
+            "p99_us": 1.064
+          },
+          {
+            "bw_mbs": 2666.3882989883423,
+            "p99_us": 1.072
+          },
+          {
+            "bw_mbs": 2703.688889026642,
+            "p99_us": 1.056
+          }
+        ]
+      }
+    },
+    "RocksDB_ReadSeq": {
+      "default": {
+        "ops_s": 1622452.6666666667,
+        "p95_ms": 0.002
+      },
+      "prior_cfg": {
+        "atime_mode": "noatime",
+        "background_gc": "off",
+        "dirty_background_ratio": 10,
+        "dirty_ratio": 20,
+        "dirty_expire_centisecs": 3000,
+        "dirty_writeback_centisecs": 500,
+        "read_ahead_kb": 1024,
+        "scheduler": "none",
+        "nr_requests": 256,
+        "rq_affinity": 2
+      },
+      "prior_ms": 13830.3,
+      "Rule-based": {
+        "mean": 26.87014187162727,
+        "std": 0.5994611980165061,
+        "cfg": {
+          "atime_mode": "noatime",
+          "background_gc": "on",
+          "dirty_background_ratio": 5,
+          "dirty_ratio": 15,
+          "dirty_expire_centisecs": 3000,
+          "dirty_writeback_centisecs": 500,
+          "read_ahead_kb": 512,
+          "scheduler": "mq-deadline",
+          "nr_requests": 256,
+          "rq_affinity": 2
+        }
+      },
+      "BO-App": {
+        "mean": 25.67357897241172,
+        "std": 3.2903102576864445,
+        "vals": [
+          28.471482886609113,
+          21.05468716293315,
+          27.494566867692903
+        ],
+        "step_mean": 9.666666666666666,
+        "step90_mean": 2.6666666666666665
+      },
+      "AppTune": {
+        "mean": 28.03107969456941,
+        "std": 0.8342329383458075,
+        "vals": [
+          28.18090430167659,
+          26.942717178395334,
+          28.9696176036363
+        ],
+        "step_mean": 13.0,
+        "step90_mean": 2.3333333333333335,
+        "best_cfgs": [
+          {
+            "atime_mode": "noatime",
+            "background_gc": "off",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 16,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 750,
+            "scheduler": "none",
+            "nr_requests": 256,
+            "rq_affinity": 2
+          },
+          {
+            "atime_mode": "noatime",
+            "background_gc": "off",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 19,
+            "dirty_expire_centisecs": 2148,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 607,
+            "scheduler": "none",
+            "nr_requests": 256,
+            "rq_affinity": 2
+          },
+          {
+            "atime_mode": "noatime",
+            "background_gc": "off",
+            "dirty_background_ratio": 10,
+            "dirty_ratio": 20,
+            "dirty_expire_centisecs": 3000,
+            "dirty_writeback_centisecs": 500,
+            "read_ahead_kb": 256,
+            "scheduler": "mq-deadline",
+            "nr_requests": 227,
+            "rq_affinity": 2
+          }
+        ],
+        "tuned_metrics": [
+          {
+            "ops_s": 2079674.5,
+            "p95_ms": 0.002
+          },
+          {
+            "ops_s": 2059585.5,
+            "p95_ms": 0.002
+          },
+          {
+            "ops_s": 2092471.0,
+            "p95_ms": 0.002
+          }
+        ]
+      }
+    }
+  }
+}

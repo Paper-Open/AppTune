@@ -1,0 +1,5 @@
+# Core intentbench CLI/tests require Python >= 3.9 standard library only.
+# AppTune search (HybridSurrogateTuner, BOAppTuner, RLStorageTuner) and plotting scripts require:
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7

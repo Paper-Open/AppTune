@@ -1,0 +1,233 @@
+{
+  "crash_validation": [
+    {
+      "config": "Default",
+      "trials": 20,
+      "mount_replay_ok": 20,
+      "wal_integrity_ok": 20,
+      "ckpt_integrity_ok": 20,
+      "acks_preserved": 20
+    },
+    {
+      "config": "AppTune",
+      "trials": 20,
+      "mount_replay_ok": 20,
+      "wal_integrity_ok": 20,
+      "ckpt_integrity_ok": 20,
+      "acks_preserved": 20
+    },
+    {
+      "config": "Unsafe-FS",
+      "trials": 20,
+      "mount_replay_ok": 20,
+      "wal_integrity_ok": 20,
+      "ckpt_integrity_ok": 0,
+      "acks_preserved": 20
+    },
+    {
+      "config": "Async-Control",
+      "trials": 20,
+      "mount_replay_ok": 20,
+      "wal_integrity_ok": 20,
+      "ckpt_integrity_ok": 20,
+      "acks_preserved": 0
+    }
+  ],
+  "live_llm_enforcement": {
+    "resolved_contract": {
+      "status": "resolved",
+      "category": "kv",
+      "metric": "ops",
+      "direction": "maximize",
+      "constraints": {
+        "sync_durability": true,
+        "write_barriers": true,
+        "commit_max": 2,
+        "dirty_ratio_max": 10,
+        "read_ahead_max": 128
+      }
+    },
+    "abstain_contract": {
+      "status": "abstain",
+      "category": null,
+      "metric": null,
+      "direction": null,
+      "constraints": {
+        "sync_durability": true,
+        "write_barriers": true,
+        "commit_max": null,
+        "dirty_ratio_max": null,
+        "read_ahead_max": null
+      }
+    },
+    "abstain_halted_tuning": true,
+    "all_evaluated_satisfy_llm_constraints": true,
+    "best_cfg": {
+      "commit": 2,
+      "atime_mode": "relatime",
+      "dirty_background_ratio": 2,
+      "dirty_ratio": 10,
+      "dirty_expire_centisecs": 3000,
+      "dirty_writeback_centisecs": 439,
+      "read_ahead_kb": 16,
+      "scheduler": "mq-deadline",
+      "nr_requests": 256,
+      "rq_affinity": 2
+    },
+    "ops_gain_pct": 7.172554582612634,
+    "validator_stats": {
+      "checked": 2253,
+      "repaired": 245,
+      "rejected_safety": 0,
+      "rejected_policy": 0
+    }
+  },
+  "tau_sensitivity": {
+    "0.01": {
+      "gain_mean": 24.32438284764598,
+      "gain_std": 2.3279982074269236,
+      "step1_mean": -36.55471641139127,
+      "step_mean": 9.666666666666666,
+      "step90_mean": 7.0,
+      "warm_len": 0,
+      "sim": 0.9822083274323125,
+      "gains": [
+        21.134265240195305,
+        26.624229363132343,
+        25.214653939610287
+      ],
+      "step1s": [
+        -42.383354712566636,
+        -63.151031217565446,
+        -4.129763304041711
+      ],
+      "steps90": [
+        4,
+        8,
+        9
+      ]
+    },
+    "0.05": {
+      "gain_mean": 27.281473883035627,
+      "gain_std": 0.22327987370239222,
+      "step1_mean": 27.01462384182652,
+      "step_mean": 7.333333333333333,
+      "step90_mean": 1.0,
+      "warm_len": 6,
+      "sim": 0.9822083274323125,
+      "gains": [
+        27.44217580563052,
+        27.436520504683635,
+        26.965725338792723
+      ],
+      "step1s": [
+        27.59118964672316,
+        26.985079818825497,
+        26.467602059930904
+      ],
+      "steps90": [
+        1,
+        1,
+        1
+      ]
+    },
+    "0.2": {
+      "gain_mean": 27.429213987978144,
+      "gain_std": 0.30830766333687665,
+      "step1_mean": 26.370341222557045,
+      "step_mean": 5.333333333333333,
+      "step90_mean": 1.0,
+      "warm_len": 12,
+      "sim": 0.998320747114517,
+      "gains": [
+        27.367595137495126,
+        27.833831867989247,
+        27.08621495845006
+      ],
+      "step1s": [
+        25.744566343793764,
+        26.268647803983015,
+        27.097809519894355
+      ],
+      "steps90": [
+        1,
+        1,
+        1
+      ]
+    },
+    "0.5": {
+      "gain_mean": 26.392366013141412,
+      "gain_std": 0.2837764819615862,
+      "step1_mean": 27.139917604859008,
+      "step_mean": 4.666666666666667,
+      "step90_mean": 1.0,
+      "warm_len": 12,
+      "sim": 0.998320747114517,
+      "gains": [
+        26.774039104756717,
+        26.30894397251975,
+        26.094114962147763
+      ],
+      "step1s": [
+        27.71549202789485,
+        25.941770040918687,
+        27.76249074576349
+      ],
+      "steps90": [
+        1,
+        1,
+        1
+      ]
+    },
+    "2.0": {
+      "gain_mean": 26.949850112232962,
+      "gain_std": 0.17853171250515418,
+      "step1_mean": 27.23096255030252,
+      "step_mean": 5.333333333333333,
+      "step90_mean": 1.0,
+      "warm_len": 24,
+      "sim": 0.3765836043894573,
+      "gains": [
+        26.70714087345695,
+        27.01095917066739,
+        27.131450292574545
+      ],
+      "step1s": [
+        27.921893013391585,
+        27.663083871574766,
+        26.107910765941213
+      ],
+      "steps90": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "budget_sensitivity": {
+    "6": {
+      "warm_mean": 26.693054391479517,
+      "warm_std": 0.058705360859101115,
+      "cold_mean": 21.38650882069398,
+      "cold_std": 0.7030111908035013,
+      "bo_mean": 16.724087969846853,
+      "bo_std": 7.733258298416809
+    },
+    "10": {
+      "warm_mean": 26.37079608662985,
+      "warm_std": 0.18323768292507556,
+      "cold_mean": 25.2111009299639,
+      "cold_std": 2.158626045741248,
+      "bo_mean": 21.68249233863129,
+      "bo_std": 1.9122139457188718
+    },
+    "14": {
+      "warm_mean": 26.9232170401725,
+      "warm_std": 0.16240893551966332,
+      "cold_mean": 27.303544788396902,
+      "cold_std": 0.34637173576450975,
+      "bo_mean": 24.13787884893925,
+      "bo_std": 1.7808592243845212
+    }
+  }
+}

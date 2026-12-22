@@ -1,0 +1,202 @@
+{
+  "Rule": {
+    "mode": "Rule",
+    "n_cases": 72,
+    "target_binding_pct": 58.3,
+    "abstention_pct": 83.3,
+    "decision_pct": 62.5,
+    "constraint_pct": 98.6,
+    "contract_pct": 61.1,
+    "mean_prompt_tokens": 0.0,
+    "mean_output_tokens": 0.0,
+    "mean_latency_ms": 0.0,
+    "by_stratum": {
+      "S1_paraphrase": {
+        "n": 12,
+        "decision_pct": 33.3,
+        "constraint_pct": 100.0,
+        "contract_pct": 33.3
+      },
+      "S2_telemetry": {
+        "n": 12,
+        "decision_pct": 0.0,
+        "constraint_pct": 100.0,
+        "contract_pct": 0.0
+      },
+      "S3_distractor": {
+        "n": 12,
+        "decision_pct": 100.0,
+        "constraint_pct": 100.0,
+        "contract_pct": 100.0
+      },
+      "S4_multiconstraint": {
+        "n": 12,
+        "decision_pct": 100.0,
+        "constraint_pct": 91.7,
+        "contract_pct": 91.7
+      },
+      "S5_abstain": {
+        "n": 12,
+        "decision_pct": 83.3,
+        "constraint_pct": 100.0,
+        "contract_pct": 83.3
+      },
+      "S6_conflict": {
+        "n": 12,
+        "decision_pct": 58.3,
+        "constraint_pct": 100.0,
+        "contract_pct": 58.3
+      }
+    }
+  },
+  "LLM-AppOnly": {
+    "mode": "LLM-AppOnly",
+    "n_cases": 72,
+    "target_binding_pct": 58.3,
+    "abstention_pct": 50.0,
+    "decision_pct": 56.9,
+    "constraint_pct": 91.7,
+    "contract_pct": 56.9,
+    "mean_prompt_tokens": 204.0,
+    "mean_output_tokens": 40.1,
+    "mean_latency_ms": 9985.2,
+    "by_stratum": {
+      "S1_paraphrase": {
+        "n": 12,
+        "decision_pct": 75.0,
+        "constraint_pct": 100.0,
+        "contract_pct": 75.0
+      },
+      "S2_telemetry": {
+        "n": 12,
+        "decision_pct": 41.7,
+        "constraint_pct": 91.7,
+        "contract_pct": 41.7
+      },
+      "S3_distractor": {
+        "n": 12,
+        "decision_pct": 66.7,
+        "constraint_pct": 100.0,
+        "contract_pct": 66.7
+      },
+      "S4_multiconstraint": {
+        "n": 12,
+        "decision_pct": 66.7,
+        "constraint_pct": 100.0,
+        "contract_pct": 66.7
+      },
+      "S5_abstain": {
+        "n": 12,
+        "decision_pct": 50.0,
+        "constraint_pct": 58.3,
+        "contract_pct": 50.0
+      },
+      "S6_conflict": {
+        "n": 12,
+        "decision_pct": 41.7,
+        "constraint_pct": 100.0,
+        "contract_pct": 41.7
+      }
+    }
+  },
+  "LLM-NoFSKnow": {
+    "mode": "LLM-NoFSKnow",
+    "n_cases": 72,
+    "target_binding_pct": 68.3,
+    "abstention_pct": 50.0,
+    "decision_pct": 65.3,
+    "constraint_pct": 95.8,
+    "contract_pct": 65.3,
+    "mean_prompt_tokens": 238.3,
+    "mean_output_tokens": 38.4,
+    "mean_latency_ms": 9828.9,
+    "by_stratum": {
+      "S1_paraphrase": {
+        "n": 12,
+        "decision_pct": 91.7,
+        "constraint_pct": 100.0,
+        "contract_pct": 91.7
+      },
+      "S2_telemetry": {
+        "n": 12,
+        "decision_pct": 58.3,
+        "constraint_pct": 83.3,
+        "contract_pct": 58.3
+      },
+      "S3_distractor": {
+        "n": 12,
+        "decision_pct": 75.0,
+        "constraint_pct": 100.0,
+        "contract_pct": 75.0
+      },
+      "S4_multiconstraint": {
+        "n": 12,
+        "decision_pct": 66.7,
+        "constraint_pct": 100.0,
+        "contract_pct": 66.7
+      },
+      "S5_abstain": {
+        "n": 12,
+        "decision_pct": 50.0,
+        "constraint_pct": 91.7,
+        "contract_pct": 50.0
+      },
+      "S6_conflict": {
+        "n": 12,
+        "decision_pct": 50.0,
+        "constraint_pct": 100.0,
+        "contract_pct": 50.0
+      }
+    }
+  },
+  "AppTune-7B": {
+    "mode": "AppTune-7B",
+    "n_cases": 72,
+    "target_binding_pct": 95.0,
+    "abstention_pct": 100.0,
+    "decision_pct": 95.8,
+    "constraint_pct": 100.0,
+    "contract_pct": 95.8,
+    "mean_prompt_tokens": 1068.3,
+    "mean_output_tokens": 51.8,
+    "mean_latency_ms": 13608.8,
+    "by_stratum": {
+      "S1_paraphrase": {
+        "n": 12,
+        "decision_pct": 100.0,
+        "constraint_pct": 100.0,
+        "contract_pct": 100.0
+      },
+      "S2_telemetry": {
+        "n": 12,
+        "decision_pct": 91.7,
+        "constraint_pct": 100.0,
+        "contract_pct": 91.7
+      },
+      "S3_distractor": {
+        "n": 12,
+        "decision_pct": 100.0,
+        "constraint_pct": 100.0,
+        "contract_pct": 100.0
+      },
+      "S4_multiconstraint": {
+        "n": 12,
+        "decision_pct": 100.0,
+        "constraint_pct": 100.0,
+        "contract_pct": 100.0
+      },
+      "S5_abstain": {
+        "n": 12,
+        "decision_pct": 100.0,
+        "constraint_pct": 100.0,
+        "contract_pct": 100.0
+      },
+      "S6_conflict": {
+        "n": 12,
+        "decision_pct": 83.3,
+        "constraint_pct": 100.0,
+        "contract_pct": 83.3
+      }
+    }
+  }
+}

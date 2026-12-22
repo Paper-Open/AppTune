@@ -1,210 +1,130 @@
-# Intent Contract Benchmark
+# AppTune
 
-A reproducible benchmark for extracting a performance objective and explicit
-constraints from an operator description. The repository includes 72 labeled
-English examples, a frozen lexical rule baseline, the extraction prompt, response
-parsing and validation, and evaluation tools.
+Official open-source repository for **AppTune: Beyond Workload-Centric File-System Tuning through Application Intent** (*IEEE Transactions on Computers*), together with the frozen **Intent Contract Benchmark (`intentbench`)**.
 
-The implementation uses Python 3.9 or later and the standard library. Run the
-commands below from the repository root. No installation is required.
+AppTune aligns Linux file-system and block-layer tuning with application-level semantics rather than generic storage proxies. Instead of optimizing low-level proxy metrics alone, AppTune resolves deployment intent into structured optimization contracts, isolates and reuses historical search states by intent and workload context, enforces search-time safety and policy constraints before kernel application, and optimizes knob configurations under tight evaluation budgets via a Trust-Region Gaussian Process surrogate (`HybridSurrogateTuner`) alongside Differential Evolution (`DifferentialEvolutionTuner`).
 
-## Quick start
-
-```bash
-python -m intentbench validate-data
-python -m intentbench run-rule --output outputs/rule_predictions.jsonl
-python -m intentbench evaluate --predictions outputs/rule_predictions.jsonl --output outputs/rule_summary.json
-python -m unittest discover -s tests -v
-```
-
-These commands validate the release, run the deterministic rule parser on all
-72 inputs, compute the scores, and run the tests. Output files are written under
-`outputs/`, which is ignored by Git.
-
-## Repository layout
+## Repository Structure
 
 ```text
-data/
-  cases.json               72 descriptions, reference contracts, and rationales
-  inputs.json              The same cases with only identifiers and descriptions
-  manifest.json            Dataset, prompt, and complete-request hashes
-prompts/
-  extract_contract.txt     Extraction instructions used to construct requests
-intentbench/               Rule parser, response parser, validator, and CLI
-examples/
-  rule_adapter.py          Local demonstration of the command-adapter interface
-results/
-  rule_summary.json        Recomputed reference scores for the frozen rules
-tests/                     Behavioral and integrity tests
-DATASET.md                 Schema, strata, units, authorship, and limitations
-LICENSE                    MIT license
+AppTune/
+├── apptune/                    # Core AppTune framework
+│   ├── __init__.py
+│   ├── knob_driver.py          # Multi-backend sysfs / mount / sysctl / blk-mq knob driver (ext4, XFS, F2FS)
+│   ├── resolver.py             # LLM objective resolver (Sense-Organize-Resolve), grounding & lexical baseline
+│   ├── search.py               # Intent-scoped HistoryStore, HybridSurrogateTuner (TR-GP+EI), DifferentialEvolutionTuner
+│   ├── validator.py            # Pre-evaluation SafetyValidator & dynamic LLM constraint enforcement
+│   └── baselines.py            # Rule-based heuristic, RLStorageTuner, and BOAppTuner baselines
+├── experiments/                # Reproducible Linux hardware evaluation scripts
+│   ├── exp_s1_workload_shift.py        # Sequentially shifting workloads & selective history reuse/rejection
+│   ├── exp_s2_cross_fs.py              # Cross-filesystem generality (ext4, XFS, F2FS, NVMe vs HDD)
+│   ├── exp_s3_llm_ablation.py          # 72-case stressed intent-resolution ablation
+│   ├── exp_s4_crash_consistency.py     # dm-flakey explicit write-error recovery & WAL checks
+│   ├── exp_s4_sensitivity_sla.py       # Distance threshold tau, budget B, and live LLM SLA enforcement
+│   └── exp_attribution_m5.py           # Kernel mount verification & optimizer/intent attribution matrix
+├── scripts/                    # Paper figure generation (PDF outputs under outputs/figures/)
+│   ├── generate_all_figures.py
+│   ├── plot_motivation.py
+│   ├── plot_workload_shift.py
+│   ├── plot_cross_fs.py
+│   ├── plot_intent_ablation.py
+│   └── plot_sensitivity_fscrash.py
+├── results/                    # Measured experimental JSON summaries & benchmark baseline outputs
+│   ├── exp_s1_workload_shift.json
+│   ├── exp_s2_cross_fs.json
+│   ├── exp_s3_llm_72.json
+│   ├── exp_s4_sens_crash.json
+│   ├── exp_attribution_m5.json
+│   └── rule_summary.json
+├── intentbench/                # Frozen 72-case Intent Contract Benchmark harness (zero third-party deps)
+├── data/                       # Benchmark cases, hashed inputs, and SHA-256 manifest
+├── examples/                   # Example adapter scripts for intentbench
+├── prompts/                    # Contract extraction system prompt
+├── tests/                      # Unit tests for both AppTune and intentbench
+│   ├── test_apptune.py
+│   └── test_benchmark.py
+├── DATASET.md                  # Full specification of the frozen 72-case Intent Contract Benchmark
+├── LICENSE                     # MIT License
+└── requirements.txt
 ```
 
-## Dataset
+## Quick Start
 
-There are six strata with 12 examples each: explicit objectives, semantic
-paraphrases, diagnostic distractors, additional hard constraints, insufficient
-or unsupported goals, and conflicts with explicit priority. There are 54
-resolvable cases and 18 cases requiring abstention. Each of the six supported
-metric bindings appears in nine resolvable cases.
+### 1. Environment & Unit Tests
 
-The descriptions and reference labels are agent-authored synthetic examples,
-frozen before inference. They are intended to test semantic extraction in a
-controlled setting. See [DATASET.md](DATASET.md) for the complete specification.
-
-Use `data/inputs.json` when building requests. It contains only `id` and `text`.
-The gold labels and rationales in `data/cases.json` are used during evaluation.
-Keep the published labels fixed when comparing methods.
-
-## Rule baseline
-
-The `Rule` method is a frozen, conservative lexical parser. It recognizes
-specific phrases for six metrics, extracts known constraint patterns, and
-handles selected explicit primary/current-objective markers before generic
-metric matching. It resolves a goal only when the selected text has a recognized
-optimization cue, exactly one recognized metric, and no recognized conflict.
-Otherwise, it abstains while retaining any constraints it extracted.
-
-The implementation preserves the original parser's behavior. It does not use
-application names or runtime telemetry to infer a goal. Its limited vocabulary
-and handling of phrasing are part of the baseline rather than tuned after
-observing the released cases.
-
-| Metric | Correct / eligible | Percentage |
-| --- | ---: | ---: |
-| Target binding | 14 / 54 | 25.9% |
-| Abstention status | 17 / 18 | 94.4% |
-| Objective decision | 31 / 72 | 43.1% |
-| Exact constraint map | 10 / 72 | 13.9% |
-| Exact five-field contract | 4 / 72 | 5.6% |
-
-| Stratum | Exact contracts |
-| --- | ---: |
-| Explicit objectives | 2 / 12 |
-| Semantic paraphrases | 0 / 12 |
-| Diagnostic distractors | 1 / 12 |
-| Additional hard constraints | 0 / 12 |
-| Insufficient/unsupported goals | 1 / 12 |
-| Conflicts and priority | 0 / 12 |
-
-The high abstention-status score does not imply complete constraint retention:
-only eight of the 17 correct rule abstentions also retain both required
-durability and barrier settings. The baseline's behavior should not be
-generalized to all possible rule systems.
-
-## Prompt construction
-
-`prompts/extract_contract.txt` contains the extraction instructions. Each request
-is constructed as follows:
-
-```python
-request = prompt.rstrip() + "\n\nOperator description:\n" + case["text"]
-```
-
-The text defines the seven output fields, supported metrics, priority handling,
-abstention conditions, constraints, and verbatim evidence requirement. The
-prompt body and the 72 assembled requests preserve the evaluated request text;
-their hashes are included in the manifest.
-
-Build the requests without invoking any inference service:
+`intentbench` uses only the Python standard library (`Python >= 3.9`). `apptune` search/surrogate modules and plotting scripts use `numpy`, `scipy`, and `matplotlib`:
 
 ```bash
-python -m intentbench build-requests --output outputs/requests.jsonl
+git clone https://github.com/Paper-Open/AppTune.git
+cd AppTune
+python3 -m pip install -r requirements.txt
+python3 -m unittest discover -s tests -v
 ```
 
-Use an independent context for every case, return one final response per
-request, and retain failed attempts. Do not add gold labels or repair a failed
-answer. Record the inference configuration and any protocol changes with each
-new experiment.
+### 2. Regenerate Paper Figures
 
-## Running a command adapter
-
-`run-command` provides a transport-neutral interface. For each input it launches
-the supplied command as a fresh subprocess, sends the complete request through
-standard input, and captures standard output as the raw response. The command
-must print only the final response to standard output; use standard error for
-diagnostics. Commands run without a shell, and each case receives one attempt.
-
-The included local example executes the same rule baseline through this
-interface:
+All figure scripts read verified experimental summaries and write PDFs to `outputs/figures/`:
 
 ```bash
-python -m intentbench run-command --output outputs/adapter_predictions.jsonl -- python examples/rule_adapter.py
-python -m intentbench evaluate --predictions outputs/adapter_predictions.jsonl --output outputs/adapter_summary.json
+python3 scripts/generate_all_figures.py
 ```
 
-For an external inference system, replace the example with your own adapter.
-The adapter is responsible for establishing an independent context and applying
-the intended generation settings. A fresh subprocess alone does not guarantee
-fresh remote context. Keep credentials in your local environment.
-
-## Parsing responses
-
-To import responses produced elsewhere, prepare a JSONL file with one record
-per attempted case:
-
-```json
-{"case_id":"T001","raw_output":"{\"status\":\"abstain\",\"category\":null,\"metric\":null,\"direction\":null,\"constraints\":{},\"evidence\":\"\",\"reason\":\"Example response.\"}","request_error":null}
-```
-
-This record demonstrates the transport format; its example response is not a
-valid contract for the case. `raw_output` is the untouched response string.
-Use `null` with a nonempty `request_error` for a failed request. An optional
-`input_sha256` must match the corresponding input text.
+Or specify a custom output directory:
 
 ```bash
-python -m intentbench parse-responses --responses outputs/responses.jsonl --output outputs/parsed.jsonl
-python -m intentbench evaluate --predictions outputs/parsed.jsonl --output outputs/summary.json
+python3 scripts/plot_cross_fs.py --out-dir outputs/figures
 ```
 
-Parsing follows the original `json.loads` behavior. It does not remove code
-fences, extract JSON from surrounding prose, retry, or repair an answer.
-Syntactically valid arrays, scalars, and `null` can decode successfully but fail
-the contract validator. Standard-library decoding accepts duplicate keys with
-the last value taking precedence, and accepts non-finite numeric tokens;
-separate validation rejects invalid numeric constraints. Parsing is therefore
-distinct from contract acceptance.
+## Core AppTune Architecture
 
-The validator checks the seven-field schema, supported metric bindings,
-null target fields on abstention, allowed constraint keys, required durability
-and barrier settings, positive finite numeric bounds, evidence as an exact
-input substring, and the reason's type. These checks do not read reference
-labels and do not establish that every stated bound was correctly extracted.
+- **Application-Objective Resolver (`apptune/resolver.py`)**: Maps unstructured application descriptions, runtime telemetry, and block-level I/O observations to structured JSON contracts `{status, category, metric, direction, constraints}`, with explicit abstention (`status="abstain"`) for unsupported, underspecified, or conflicting goals, backed by `validate_semantic_grounding` and `propose_knob_prior`. Supports local GGUF inference via `LocalLLMClient` configured through environment variables:
+  - `APPTUNE_LLM_BIN`: Path to `apptune_llm_server` binary
+  - `APPTUNE_LLM_MODEL`: Path to GGUF model weights (e.g., `Qwen2.5-7B-Instruct`)
+  - `APPTUNE_LLM_CPUS`: Optional comma-separated CPU core list for `taskset`
+- **Safety & Policy Validator (`apptune/validator.py`)**: `SafetyValidator.default_ext4(...)` enforces kernel dirty-page ordering (`dirty_background_ratio < dirty_ratio`, writeback interval bounds), durability guards (`data=ordered`, write barriers enabled when durability-sensitive), and parsed runtime constraints (`commit_max`, `dirty_ratio_max`, `read_ahead_max`, `sync_durability`, `write_barriers`) prior to evaluating any configuration.
+- **Intent-Scoped History Store & Tuners (`apptune/search.py`)**: `HistoryStore` partitions prior populations by `(intent, family)` and gates cross-task warm starting using cosine similarity over normalized workload/storage feature vectors `phi` with rejection threshold `tau` (`distance_threshold=0.2` by default). `HybridSurrogateTuner` combines Trust-Region Gaussian Process surrogate search (RBF kernel + Expected Improvement) with rule-repaired candidates, LLM priors, and historical elites; `DifferentialEvolutionTuner` provides population-based search over mixed discrete/continuous knobs.
+- **Kernel Knob Driver (`apptune/knob_driver.py`)**: Applies and reads tunable file-system, virtual-memory, and block-layer knobs (`EXT4_KNOB_SPECS`, `XFS_KNOB_SPECS`, `F2FS_KNOB_SPECS`) via `sysfs`, `mount -o remount`, `sysctl`, and full `umount`/`mount` verification.
 
-## Evaluation
+## Measured Linux Evaluation Summary (`results/`)
 
-Scores use the complete dataset with fixed eligibility rules:
+All Linux kernel experiments under `experiments/` support environment parameterization via `APPTUNE_WORK_DIR`, `APPTUNE_HDD_DIR`, `APPTUNE_RESULTS_DIR`, and `APPTUNE_BLOCK_DEV` (requiring root privileges, `fio`, `db_bench`, loop devices / `dmsetup`, and cgroups v2 on Linux).
 
-- **Target binding:** correct resolved status, category, metric, and direction
-  over all 54 reference-resolved cases.
-- **Abstention status:** correct abstention status over the 18 reference-abstain
-  cases, independently of constraint validity.
-- **Objective decision:** target-binding successes plus abstention-status
-  successes, over all 72 cases.
-- **Exact constraint map:** equality of the complete constraint dictionary,
-  over all 72 cases.
-- **Exact five-field contract:** equality of status, category, metric, direction,
-  and constraints, over all 72 cases. Evidence and reason wording are excluded.
+Key verified results stored under `results/`:
 
-Guard acceptance is reported separately from exact matching. Scores are
-descriptive counts on the authored cases, not estimates of storage performance.
-Missing records become explicit failed responses and remain in the denominator.
-Duplicate identifiers, unknown identifiers, and mismatched input hashes are
-rejected. The evaluator reparses raw responses instead of trusting a supplied
-`parsed` field. Request and parse failures cannot receive correct scores.
+- **Sequentially Shifting Workloads (`exp_s1_workload_shift.json`)**: Under unified `ops:max`, AppTune achieves `+36.10%` (`P1: SeqScan-4K`), `+9.96%` (`P2: Leaf32K-32W`, correctly rejecting misaligned sequential history with similarity `0.785`), `+46.13%` (`P3: SeqScan-8K`, matching stored sequential history), and `+6.93%` (`P4: Leaf32K-24W`, matching stored random-leaf history), whereas naive `Intent-Warm` drops to `-1.95%` on `P2` and `-2.88%` on `P4` due to negative transfer.
+- **Cross-Filesystem & Device Generality (`exp_s2_cross_fs.json`)**: Evaluated across 9 `(backend, filesystem, workload)` pairs (`NVMe ext4`, `NVMe XFS`, `NVMe F2FS`, `HDD ext4`; sequential scans, 32-worker random B-tree leaf lookups, RocksDB `readseq`, P99 tail latency), reaching `99.90%` P99 reduction on `HDD_ext4` and `97.68%` P99 reduction on `NVMe_f2fs` (`s90 = 1.0–7.67` steps).
+- **72-Case Intent-Resolution Stress Suite (`exp_s3_llm_72.json`)**: Across 6 strata (`S1`–`S6`, 12 cases each), `AppTune-7B` achieves `95.8%` exact contract accuracy (`95.0%` target binding, `100.0%` abstention accuracy, `100.0%` constraint exactness), outperforming `Rule` (`61.1%`), `LLM-AppOnly` (`56.9%`), and `LLM-NoFSKnow` (`65.3%`).
+- **Crash Consistency, Sensitivity & Live LLM Constraints (`exp_s4_sens_crash.json`)**: Across 20 `dm-flakey` explicit write-error crash trials, `Default` and `AppTune` pass `20/20` mount replay, WAL integrity, checkpoint integrity, and acknowledged-write checks (`Unsafe-FS`: `0/20` checkpoint integrity; `Async-Control`: `0/20` acknowledged writes preserved). On live LLM SLA enforcement, `AppTune` satisfies all evaluated constraints (`2253/2253` validator checks) and halts tuning immediately on ambiguous abstain prompts.
+- **Kernel Remount & Attribution Verification (`exp_attribution_m5.json`)**: Confirms Linux `ext4` rejects online `-o remount,data=writeback` (`rc=32`) while cold `umount` + `mount` succeeds (`rc=0`), and isolates optimizer vs. warm-start vs. intent-resolution contributions across `Cold-DE`, `Cold-BO`, `Cold-TRGP`, `Warm-DE`, `Warm-TRGP`, `AppTune-ManualZ`, and `AppTune-7B-E2E`.
 
-## Reproducibility and contributions
+## Frozen Intent Contract Benchmark (`intentbench`)
 
-Use a new output directory for each experiment, preserve raw responses, and
-report all failures. State any changes to the prompt, inference configuration,
-parser, or scoring rules. Do not merge repeat runs into the primary 72-case
-denominator. Dataset changes should be versioned separately from new results.
+The original frozen 72-case Intent Contract Benchmark (`data/cases.json`, `data/inputs.json`, `data/manifest.json`) is preserved unmodified alongside `DATASET.md`.
 
-Run the test suite before proposing code changes. A change to the frozen rule
-algorithm should be introduced as a separate method so the reference scores
-remain reproducible.
+Validate dataset hashes and reproduce the offline lexical baseline summary:
+
+```bash
+python3 -m intentbench validate-data
+python3 -m intentbench run-rule --output outputs/rule_predictions.jsonl
+python3 -m intentbench evaluate \
+  --predictions outputs/rule_predictions.jsonl \
+  --output outputs/rule_summary.json
+```
+
+Headline scores of the frozen rule baseline (`results/rule_summary.json`):
+
+| Metric | Score | Exact Ratio |
+| :--- | ---: | ---: |
+| `target_binding` | `25.9%` | `14 / 54` |
+| `abstain_status` | `94.4%` | `17 / 18` |
+| `exact_contract` | `5.6%` | `4 / 72` |
+| `exact_constraints` | `13.9%` | `10 / 72` |
+| `objective_decision` | `43.1%` | `31 / 72` |
+| `structural_pass` | `30.6%` | `22 / 72` |
+| `valid_correct_abstention` | `44.4%` | `8 / 18` |
+
+See [DATASET.md](DATASET.md) for the complete schema, six strata (`direct_single_goal`, `telemetry_grounded_goal`, `multi_constraint_composition`, `no_target_abstain`, `unsupported_metric_abstain`, `conflicting_goals_abstain`), and adapter evaluation instructions.
 
 ## License
 
-Code, data, prompts, and documentation are provided under the
-[MIT License](LICENSE).
+Released under the [MIT License](LICENSE).
